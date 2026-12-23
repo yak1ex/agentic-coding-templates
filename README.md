@@ -52,7 +52,8 @@ For a multi-stack project, combine only the relevant appendices. For example, a 
 - `Active work` is a synchronized execution pointer; the referenced task remains the authoritative record.
 - New accepted work is appended; agents do not renumber or substantially reorganize tasks without explicit approval.
 - Dependency additions, removals, replacements, and upgrades require prior user approval.
-- Agents do not commit unless repository-specific instructions explicitly authorize it.
+- Agents do not commit unless the user explicitly requests it for the current work. Requested commits follow explicit instructions or documented repository rules, then recent representative history, with Conventional Commits 1.0.0 as the fallback when no convention is identifiable, including an empty history.
+- User action requests end with a clear handoff stating both `Your next action` and `Agent next action`; outcome labels are optional.
 - Automated or objective work may be completed after relevant checks pass.
 - UI, hardware, platform integration, and subjective behavior remain `in progress` until user verification when the agent cannot verify them adequately.
 - Template adoption records both a readable date-based release and an exact Git revision; later updates are reviewed rather than blindly copied over project customizations.

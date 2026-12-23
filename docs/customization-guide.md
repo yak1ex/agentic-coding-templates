@@ -124,6 +124,8 @@ Write `Required action: None.` unless a specific party must do something. When u
 
 Treat `Active work` as a pointer, not a duplicate status record. Its task must exist and cannot be completed or cancelled. Set a task to `in progress` when work begins. Multiple tasks may remain `in progress`, for example while one awaits user verification, but only one task is active. Update the task, plan, and active-work fields together and check their consistency before every handoff.
 
+When requesting user action, end the response with `User action required` and include both `Your next action` and `Agent next action`. Give concrete steps and the result to report. Describe the agent's follow-up conditionally, for example, "After you report the verification results, I will address any failures and update the task status." If no follow-up is needed, say `Agent next action: None; this completes the task.` Outcome labels are optional; permission, decision, verification, and blocking guidance may be combined as needed. Reserve this notice for actual requests.
+
 ## 8. Keep AGENTS.md effective
 
 Instruction files lose value when they become long collections of generic advice. Periodically remove rules that do not prevent a plausible repository-specific failure.
@@ -138,13 +140,13 @@ Avoid vague rules such as:
 
 ## 9. Git policy
 
-The base template intentionally disallows commits unless a project explicitly authorizes them. If automatic commits are desired, define:
+The base template disallows commits unless the user explicitly requests them for the current work. A commit-message convention does not itself authorize committing. Rewriting history, pushing, and publishing require separate explicit authorization.
 
-- when a commit is allowed;
-- required verification before committing;
-- commit-message convention;
-- whether task-file updates must be included in the same commit;
-- whether pushing is separately prohibited.
+For requested commits, follow explicit user instructions or the repository's documented commit-message convention. Otherwise, infer the established convention from recent representative commits, excluding automated merge messages. When styles differ, prefer the recent consistent style relevant to the changed component.
+
+If no convention is identifiable, including when there are no commits or only an uninformative initial commit, use [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/). A simple message such as `docs: clarify user handoff instructions` is sufficient for a straightforward documentation change; scopes, bodies, and footers are optional unless needed to describe the change, including a breaking change.
+
+Document any project-specific message rules in the instantiated `AGENTS.md`. Also specify required verification and whether the corresponding task-file update must be included in the same commit.
 
 ## 10. Review template updates
 

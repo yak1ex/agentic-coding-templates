@@ -95,9 +95,10 @@ For each meaningful step:
 
 ## 9. Git safety
 
-- Do not commit by default.
+- Do not commit unless the user explicitly requests it for the current work.
 - Do not stage or discard unrelated changes.
-- When the user explicitly requests a commit, include the corresponding `TASKS.md` update and use the repository's established conventional commit style, for example `fix(app): handle missing SoundVolumeView executable`.
+- When the user explicitly requests a commit, include only task-related changes and the corresponding `TASKS.md` update. Follow explicit user instructions or documented repository message rules; otherwise, infer the established convention from recent representative commits, excluding automated merge messages. When styles differ, prefer the recent consistent style relevant to the changed component.
+- If no convention is identifiable, including when there are no commits, use [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/), for example `fix(app): handle missing SoundVolumeView executable`.
 - Pushing requires a separate explicit request.
 
 ## 10. Final response checklist
@@ -106,3 +107,5 @@ For each meaningful step:
 - Report checks actually run and their results.
 - State the `TASKS.md` status changes.
 - Identify Windows, UI, external-tool, or packaging behavior still awaiting user verification.
+- When requesting user action, end with a `User action required` section containing both `Your next action` (concrete steps and what result to report) and `Agent next action` (conditional follow-up, such as "After you report the results, I will address failures and update the task status"). If no follow-up is needed, write `Agent next action: None; this completes the task.`
+- Outcome labels are optional; combine permission, decision, verification, or blocking requests when needed. Reserve the notice for actual requests; a brief `No user action required` statement is sufficient when useful otherwise.

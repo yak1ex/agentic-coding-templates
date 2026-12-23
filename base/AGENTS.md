@@ -8,7 +8,7 @@ Operating instructions for coding agents working in `{{PROJECT_NAME}}`. Read thi
 2. Make the smallest change that satisfies the requested outcome. Do not perform unrelated cleanup, refactoring, reformatting, or feature work.
 3. Match existing repository structure, conventions, and patterns unless the task explicitly changes them.
 4. Do not add, remove, replace, or upgrade dependencies without prior user approval.
-5. Do not create commits, rewrite history, push, or publish unless repository-specific instructions explicitly authorize it.
+5. Do not create commits unless the user explicitly requests them for the current work. Rewriting history, pushing, or publishing requires separate explicit authorization.
 6. Keep `TASKS.md` synchronized with meaningful implementation progress in the same work cycle.
 7. Do not expose, copy, log, or commit credentials, secrets, private keys, tokens, or personal data.
 
@@ -145,8 +145,9 @@ When changing a status, include enough evidence to explain why. Do not equate co
 - Inspect the working tree before and after work.
 - Do not discard, overwrite, stage, or modify unrelated user changes.
 - Avoid destructive Git commands unless explicitly requested and the consequences are clear.
-- Do not commit by default.
-- When commits are authorized, include only task-related changes and follow `{{COMMIT_CONVENTION}}`.
+- Do not commit unless the user explicitly requests it for the current work.
+- When a commit is requested, include only task-related changes. Follow explicit user instructions or the repository's documented commit-message convention; otherwise, infer the established convention from recent representative commits. Exclude automated merge messages when inferring the convention, and prefer a recent consistent style relevant to the changed component when styles differ.
+- If no convention can be identified, including when the repository has no commits, use [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/), for example `docs: clarify user handoff instructions`. Scopes, bodies, and footers are optional unless needed to describe the change, including a breaking change.
 - Do not add AI attribution unless the repository explicitly requires it.
 
 ## 9. Commands
@@ -185,17 +186,30 @@ Maintain short, concrete rules learned from corrections or repository-specific f
 
 ## 13. User handoff and action requests
 
-Make the required next action explicit whenever work is not fully complete.
+Make the required next action explicit whenever work is not fully complete. Concrete user and agent actions take priority over outcome classifications.
 
-Use exactly one of these outcomes:
+When requesting user action, end the response with a clearly labelled `User action required` section containing both fields:
 
-- `No user action required`: the work is complete, or the agent can continue autonomously.
-- `Permission required`: state the exact action requiring approval and why.
-- `Decision required`: ask a specific question, provide the relevant options and trade-offs, and identify the recommended option when appropriate.
-- `User verification required`: provide concrete verification steps and describe what result to report.
-- `Blocked`: state the blocking condition and what would unblock the work.
+```text
+User action required
 
-Do not present an explanation, possible future step, or rhetorical question in a way that could be mistaken for a request. When requesting user action, end the response with a clearly labelled `User action required` section. Distinguish the agent's next action from the user's next action.
+Your next action:
+1. [Concrete action, question, or verification step and what result to report.]
+
+Agent next action:
+After you [complete the requested action], I will [specific follow-up and verification].
+```
+
+Describe the agent's follow-up conditionally rather than implying automatic resumption. If no agent follow-up is needed, write `Agent next action: None; this completes the task.`
+
+Use these categories as guidance, not mandatory displayed labels or mutually exclusive outcomes:
+
+- Permission: state the exact action requiring approval and why.
+- Decision: ask a specific question, provide relevant options and trade-offs, and identify the recommended option when appropriate.
+- User verification: provide concrete verification steps and describe what result to report.
+- Blocked: state the blocking condition and what would unblock the work; request user action only if the user can take a concrete step to unblock it.
+
+An optional `Outcome:` line may summarize the situation, but never replaces either action field. Combine related requests when needed, such as a decision followed by verification. Reserve the notice for actual requests; when the work is complete or the agent can continue autonomously, a brief `No user action required` statement is sufficient when useful. Do not present an explanation, possible future step, or rhetorical question in a way that could be mistaken for a request.
 
 ## 14. Final response checklist
 
@@ -207,5 +221,5 @@ Before the final response:
 - distinguish verified behavior from unverified claims;
 - mention blockers, risks, manual verification, and approved-but-unfinished follow-up explicitly.
 - state whether user action is required;
-- if user action is required, give one concrete request and enough information to answer it;
-- distinguish the agent's next action from the user's next action.
+- if user action is required, end with a `User action required` section containing both `Your next action` and `Agent next action`, with enough information to act or answer;
+- describe the agent's next action conditionally, or explicitly state that none is needed.

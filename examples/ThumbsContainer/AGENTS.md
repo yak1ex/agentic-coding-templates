@@ -101,9 +101,10 @@ For every meaningful implementation step:
 
 ## 9. Git safety
 
-- Do not commit by default.
+- Do not commit unless the user explicitly requests it for the current work.
 - Do not stage, discard, or overwrite unrelated changes.
-- When a commit is explicitly requested, include the related `TASKS.md` update and follow the repository's established message style.
+- When the user explicitly requests a commit, include only task-related changes and the corresponding `TASKS.md` update. Follow explicit user instructions or documented repository message rules; otherwise, infer the established convention from recent representative commits, excluding automated merge messages. When styles differ, prefer the recent consistent style relevant to the changed component.
+- If no convention is identifiable, including when there are no commits, use [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/), for example `fix(preview): handle missing thumbnails`.
 - Pushing, tagging, packaging a release, or publishing artifacts requires an explicit request.
 
 ## 10. Final response checklist
@@ -113,3 +114,5 @@ For every meaningful implementation step:
 - State task and decision changes in `TASKS.md`.
 - Identify behavior awaiting Windows, UI, external-tool, data-set, performance, or user verification.
 - Mention database migration, cache consistency, and destructive-operation risks when applicable.
+- When requesting user action, end with a `User action required` section containing both `Your next action` (concrete steps and what result to report) and `Agent next action` (conditional follow-up, such as "After you report the results, I will address failures and update the task status"). If no follow-up is needed, write `Agent next action: None; this completes the task.`
+- Outcome labels are optional; combine permission, decision, verification, or blocking requests when needed. Reserve the notice for actual requests; a brief `No user action required` statement is sufficient when useful otherwise.
