@@ -1,0 +1,6 @@
+interface:
+  display_name: "Update AC Templates"
+  short_description: "Review and merge upstream agentic coding templates"
+  default_prompt: "Use $update-ac-templates to update the adopted templates in this repository."
+policy:
+  allow_implicit_invocation: false

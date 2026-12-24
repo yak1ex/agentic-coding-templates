@@ -150,12 +150,14 @@ Document any project-specific message rules in the instantiated `AGENTS.md`. Als
 
 ## 10. Review template updates
 
+Invoke the optional [update-ac-templates skill](../skills/update-ac-templates/README.md) in the downstream repository or follow the manual procedure below. Resolve the target to an exact upstream commit. If the baseline is missing or a placeholder, establish it from adoption history before merging.
+
 `.agentic-template.yml` records the adopted release and revision, the last reviewed revision, and the components used by the project. To review a later template release:
 
 1. Compare the recorded `last_reviewed_revision` with the newer template revision.
-2. Review changes only for the components listed in the provenance file.
+2. Review changes to recorded components, following renames. Report new optional components separately and adopt them only on request.
 3. Classify each upstream change as applicable, already represented, locally superseded, or not applicable.
 4. Merge applicable changes without replacing repository-specific instructions or project state.
-5. Run a consistency review, then advance `last_reviewed_revision`.
+5. Run a consistency review, then advance `last_reviewed_revision` to the exact target commit. Intentional exclusions count as reviewed. Leave the revision unchanged for previews, unresolved decisions or failed checks. Preserve the original adoption fields.
 
 Do not overwrite instantiated files wholesale. They are intentionally customized, so template updates are a review and merge operation rather than a file replacement operation.

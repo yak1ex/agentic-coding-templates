@@ -25,6 +25,8 @@ stacks/
   tauri-svelte.md           Tauri applications with Svelte frontends
 docs/
   customization-guide.md    How to instantiate and maintain the templates
+skills/
+  update-ac-templates/      Optional downstream template maintenance skill
 TEMPLATE_RELEASE            Current date-based template release
 examples/
   mutexe/                   Migration example for a small Python/Tk project
@@ -40,6 +42,8 @@ examples/
 5. Record the initial ordered plan in `TASKS.md` using stable task IDs such as `T001` and decision IDs such as `D001`.
 6. Record the template release, exact Git revision, adoption date, and included components in `.agentic-template.yml`.
 7. Keep the instantiated `AGENTS.md` self-contained. Agents should not need this template repository at runtime.
+
+For subsequent updates, [install the optional update-ac-templates skill](skills/update-ac-templates/README.md) once for your user account. Run `update-ac-templates dry-run` in a downstream project to preview the merge. The [customization guide](docs/customization-guide.md#10-review-template-updates) also covers manual review.
 
 For a multi-stack project, combine only the relevant appendices. For example, a Tauri/Svelte application normally uses `tauri-svelte.md`; it already incorporates the important Rust, TypeScript, and Svelte concerns, so copying all four appendices is usually unnecessary.
 

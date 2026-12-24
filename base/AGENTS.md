@@ -138,6 +138,8 @@ Allowed statuses are exactly:
 
 When changing a status, include enough evidence to explain why. Do not equate code written with task completed.
 
+Only initiate template maintenance on explicit request. Use the `update-ac-templates` skill when available.
+
 `.agentic-template.yml` is the authoritative template provenance record. Do not duplicate its release and revision fields in `TASKS.md`. When reviewing an upstream template update, compare from `last_reviewed_revision`, merge applicable changes without overwriting repository-specific instructions, and advance that field only after the review is complete.
 
 ## 8. Git and workspace safety
